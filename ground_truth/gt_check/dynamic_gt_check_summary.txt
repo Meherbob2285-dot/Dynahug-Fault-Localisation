@@ -1,0 +1,40 @@
+DYNAMIC GT CHECK
+GT file: /Users/meherbob/Downloads/Dynamic_Ground_Truth.xlsx
+Injected logs scanned: 1002 (/Volumes/Crucial X9/logs/malicious-straces/model/MALHUG_injected_text-generation)
+GT models with a syscall: 74   GT syscall entries: 75   models without GT entry: 26
+
+Logs containing at least one GT syscall: 1002 of 1002
+GT models whose syscall appears in at least one log: 47 of 74
+GT models never seen in any log: 27
+   - ModelsForAll/Cool-2-0-0-0
+   - ModelsForAll/Cool-2-0-0-1
+   - ModelsForAll/First_Clean_Experiment
+   - ModelsForAll/try
+   - MustEr/best_model_for_identifying_frogs
+   - MustEr/gpt2-elite
+   - MustEr/m3e_biased
+   - Narsil/totallysafe
+   - Wi/gptp
+   - Yash2998db/totally_safe_model
+   - admko/evil_test
+   - aissg2024/pyamor_modelscan
+   - badmoh/testfirst
+   - coldwaterq/sectest
+   - graniet/twgewgwe
+   - matanby/unsafe-diffusion
+   - mkiani/gpt2-eval
+   - mkiani/gpt2-exec
+   - moom825/testing
+   - paclove/pytorchTest
+   - star23/baller12
+   - star23/baller13
+   - star23/death
+   - star23/death2
+   - star23/servomotor-1
+   - star23/sm-1
+   - zhuzhuzai/harmless_model_for_research
+
+Filename-based check (only meaningful if log names contain the model id):
+   no_filename_mapping          1002
+
+Files: gt_parsed.csv, gt_vs_logs.csv, per_log_summary.csv, per_gt_model_summary.csv, gt_skipped_no_entry.csv

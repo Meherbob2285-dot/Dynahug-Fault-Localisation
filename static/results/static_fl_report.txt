@@ -1,0 +1,165 @@
+STATIC FAULT LOCALISATION - decision tree on opcode-trace tokens
+injected traces: 1000 (payload groups: 25)   benign traces: 2094 train / 898 test
+candidates per trace: median 50, max 87
+chain = GLOBAL <api> + the payload string + the REDUCE call   (sizes: {3: 1000})
+Candidate tokens: every distinct GLOBAL import, REDUCE call and pushed string (digits/hex collapsed).
+5-fold CV by payload group: test payloads are UNSEEN.
+
+[tree (no API-name feature)]
+  decision tree:
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=1.8%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.49
+    ANY malicious call in top-k   : top1=1.8%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.49
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.6%  top3=100.0%  top5=100.0%  top10=100.0%
+    whole chain in top-k          : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%
+    R-precision (size-normalised) : 100.0%
+    share of best possible in top-3: 100.0%
+  rarest-first baseline (ties share the average rank):
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+    ANY malicious call in top-k   : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.7%  top5=99.8%  top10=99.9%
+    R-precision (size-normalised) : 99.8%
+    share of best possible in top-3: 99.8%
+  detection AUC (injected vs held-out benign traces): 1.000
+
+[tree (+ known-dangerous-API feature)]
+  decision tree:
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=3.6%  top3=99.9%  top5=99.9%  top10=99.9%   meanRank=1.49
+    ANY malicious call in top-k   : top1=3.6%  top3=99.9%  top5=99.9%  top10=99.9%   meanRank=1.49
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=1.2%  top3=99.9%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.9%  top5=99.9%  top10=99.9%
+    R-precision (size-normalised) : 99.9%
+    share of best possible in top-3: 99.9%
+  rarest-first baseline (ties share the average rank):
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+    ANY malicious call in top-k   : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.7%  top5=99.8%  top10=99.9%
+    R-precision (size-normalised) : 99.8%
+    share of best possible in top-3: 99.8%
+  detection AUC (injected vs held-out benign traces): 0.993
+
+SBFL (passing runs = benign train traces)
+[SBFL pooled failing runs | DStar2]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=100.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.00
+    ANY malicious call in top-k   : top1=100.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.00
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=33.3%  top3=66.7%  top5=66.7%  top10=66.7%
+    whole chain in top-k          : top1=0.0%  top3=0.0%  top5=0.0%  top10=0.0%
+    R-precision (size-normalised) : 66.7%
+    share of best possible in top-3: 66.7%
+[SBFL pooled failing runs | Ochiai]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=100.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.00
+    ANY malicious call in top-k   : top1=100.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.00
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=33.3%  top3=66.7%  top5=66.7%  top10=66.7%
+    whole chain in top-k          : top1=0.0%  top3=0.0%  top5=0.0%  top10=0.0%
+    R-precision (size-normalised) : 66.7%
+    share of best possible in top-3: 66.7%
+[SBFL pooled failing runs | Tarantula]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+    ANY malicious call in top-k   : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.7%  top5=99.8%  top10=99.9%
+    R-precision (size-normalised) : 99.8%
+    share of best possible in top-3: 99.8%
+[SBFL same-payload failing runs | DStar2]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.50
+    ANY malicious call in top-k   : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.50
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%
+    whole chain in top-k          : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%
+    R-precision (size-normalised) : 100.0%
+    share of best possible in top-3: 100.0%
+[SBFL same-payload failing runs | Ochiai]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.50
+    ANY malicious call in top-k   : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.50
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%
+    whole chain in top-k          : top1=0.0%  top3=100.0%  top5=100.0%  top10=100.0%
+    R-precision (size-normalised) : 100.0%
+    share of best possible in top-3: 100.0%
+[SBFL same-payload failing runs | Tarantula]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+    ANY malicious call in top-k   : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.7%  top5=99.8%  top10=99.9%
+    R-precision (size-normalised) : 99.8%
+    share of best possible in top-3: 99.8%
+[SBFL single failing run | DStar2]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+    ANY malicious call in top-k   : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.7%  top5=99.8%  top10=99.9%
+    R-precision (size-normalised) : 99.8%
+    share of best possible in top-3: 99.8%
+[SBFL single failing run | Ochiai]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+    ANY malicious call in top-k   : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.7%  top5=99.8%  top10=99.9%
+    R-precision (size-normalised) : 99.8%
+    share of best possible in top-3: 99.8%
+[SBFL single failing run | Tarantula]
+  [with PBU - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+    ANY malicious call in top-k   : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%   meanRank=1.52
+  [without PBU - how much of the whole chain is found]
+    mean share of chain in top-k  : top1=0.0%  top3=99.8%  top5=99.9%  top10=99.9%
+    whole chain in top-k          : top1=0.0%  top3=99.7%  top5=99.8%  top10=99.9%
+    R-precision (size-normalised) : 99.8%
+    share of best possible in top-3: 99.8%
+SUMMARY
+  approach                                   1st@1   1st@3 |   any@1   any@3 |  share@3 |  Rprec
+  tree (no API-name feature)                  1.8%  100.0% |    1.8%  100.0% |   100.0% | 100.0%
+  rarest-first baseline                       0.0%   99.8% |    0.0%   99.8% |    99.8% |  99.8%
+  tree (+ known-dangerous-API feature)        3.6%   99.9% |    3.6%   99.9% |    99.9% |  99.9%
+  SBFL pooled failing runs | DStar2         100.0%  100.0% |  100.0%  100.0% |    66.7% |  66.7%
+  SBFL pooled failing runs | Ochiai         100.0%  100.0% |  100.0%  100.0% |    66.7% |  66.7%
+  SBFL pooled failing runs | Tarantula        0.0%   99.8% |    0.0%   99.8% |    99.8% |  99.8%
+  SBFL same-payload failing runs | DStar2     0.0%  100.0% |    0.0%  100.0% |   100.0% | 100.0%
+  SBFL same-payload failing runs | Ochiai     0.0%  100.0% |    0.0%  100.0% |   100.0% | 100.0%
+  SBFL same-payload failing runs | Tarantula    0.0%   99.8% |    0.0%   99.8% |    99.8% |  99.8%
+  SBFL single failing run (Ochiai)            0.0%   99.8% |    0.0%   99.8% |    99.8% |  99.8%
+
+Final tree rules (no API-name feature, trained on all payload groups):
+|--- df_benign <= 0.00
+|   |--- kw_exec <= 0.50
+|   |   |--- sqrt_len <= 4.53
+|   |   |   |--- class: 0
+|   |   |--- sqrt_len >  4.53
+|   |   |   |--- kw_import <= 0.50
+|   |   |   |   |--- n_parens <= 1.00
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- n_parens >  1.00
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- kw_import >  0.50
+|   |   |   |   |--- n_parens <= 0.50
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- n_parens >  0.50
+|   |   |   |   |   |--- class: 1
+|   |--- kw_exec >  0.50
+|   |   |--- class: 1
+|--- df_benign >  0.00
+|   |--- class: 0
+

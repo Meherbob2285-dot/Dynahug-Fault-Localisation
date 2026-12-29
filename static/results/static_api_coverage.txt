@@ -1,0 +1,19 @@
+MalHug APIs vs this injected set (1000 files)
+  API                MalHug models    as opcode in payload str
+  exec                         27         1000              0
+  eval                         22            0              0
+  Keras.Lambda                 16            0              0
+  posix.system                 14            0            195
+  runpy._run_code               6            0             17
+  webbrowser.open               3            0            167
+  os.system                     2            0             38
+  nt.system                     2            0              0
+  compile                       1            0              0
+  getattr                       1            0              0
+  os.popen                      1            0              0
+
+MalHug rows with an API: 91
+  rows whose APIs include at least one testable here : 51
+  rows whose APIs are ALL testable here              : 48
+  testable APIs: exec, os.system, posix.system, runpy._run_code, webbrowser.open
+  NOT testable : Keras.Lambda, compile, eval, getattr, nt.system, os.popen

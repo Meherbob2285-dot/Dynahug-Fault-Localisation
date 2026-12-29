@@ -1,0 +1,320 @@
+FAULT LOCALISATION - DECISION TREE
+injected logs: 1002 (labelled with a GT line: 926, payload groups: 23)
+clean train logs: 3005   clean test logs: 2027
+training label: chain   candidates per injected log: median 9, max 24
+malicious chain size (calls per log): 1: 599 logs, 3: 98 logs, 6: 120 logs, 7+: 109 logs
+
+Held-out-payload cross-validation (5 folds; test-fold payloads are UNSEEN).
+[clean-spectrum only]
+  decision tree : logs=926  top1=85.7%  top3=96.0%  top5=96.0%  top10=100.0%  meanRank=1.3  medianRank=1.0  MRR=0.914  avg%candidatesInspected=13.0%
+  rarest-first  : logs=926  top1=78.2%  top3=97.7%  top5=97.8%  top10=100.0%  meanRank=1.5  medianRank=1.0  MRR=0.853  avg%candidatesInspected=14.1%
+  GT line inside the tree's top-scoring group: 96.0% (that group averages 3.2 lines)
+  detection AUC (injected vs clean test_set): 0.994
+  MALICIOUS CALL CHAIN - decision tree:
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=85.7%  top3=88.2%  top5=88.2%  top10=100.0%   meanRank=1.73
+    ANY malicious call in top-k   : top1=89.6%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.11
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=68.3%  top3=84.7%  top5=91.8%  top10=99.6%
+    whole chain found in top-k    : top1=62.3%  top3=75.2%  top5=75.3%  top10=96.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 95.6%
+      share of best possible in top-k              : top1=89.6%  top3=97.3%  top5=98.4%  top10=100.0%
+      precision@k (malicious calls among top-k)    : top1=89.6%  top3=54.2%  top5=42.4%  top10=27.6%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 100.0% | 100.0% | 96.3% | 100.0%
+      2-3 calls    98 logs | 99.7% | 100.0% | 99.7% | 99.7%
+      4-6 calls   120 logs | 50.0% | 83.3% | 100.0% | 100.0%
+      7+ calls    109 logs | 25.6% | 48.3% | 83.3% | 77.4%
+  MALICIOUS CALL CHAIN - rarest-first baseline:
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=78.2%  top3=99.9%  top5=100.0%  top10=100.0%   meanRank=1.42
+    ANY malicious call in top-k   : top1=78.2%  top3=99.9%  top5=100.0%  top10=100.0%   meanRank=1.42
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=56.9%  top3=83.6%  top5=90.8%  top10=99.6%
+    whole chain found in top-k    : top1=50.9%  top3=75.1%  top5=75.3%  top10=96.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 84.1%
+      share of best possible in top-k              : top1=78.2%  top3=94.6%  top5=96.8%  top10=100.0%
+      precision@k (malicious calls among top-k)    : top1=78.2%  top3=51.5%  top5=40.9%  top10=27.6%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 99.8% | 100.0% | 78.6% | 99.8%
+      2-3 calls    98 logs | 99.3% | 100.0% | 99.3% | 99.3%
+      4-6 calls   120 logs | 50.0% | 83.3% | 100.0% | 100.0%
+      7+ calls    109 logs | 17.3% | 40.0% | 83.3% | 55.4%
+[clean + injected spectrum (plain)]
+  decision tree : logs=926  top1=86.0%  top3=96.0%  top5=96.0%  top10=100.0%  meanRank=1.4  medianRank=1.0  MRR=0.912  avg%candidatesInspected=13.1%
+  rarest-first  : logs=926  top1=78.2%  top3=97.7%  top5=97.8%  top10=100.0%  meanRank=1.5  medianRank=1.0  MRR=0.853  avg%candidatesInspected=14.1%
+  GT line inside the tree's top-scoring group: 94.2% (that group averages 2.2 lines)
+  detection AUC (injected vs clean test_set): 0.997
+  MALICIOUS CALL CHAIN - decision tree:
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=86.0%  top3=96.0%  top5=96.0%  top10=100.0%   meanRank=1.34
+    ANY malicious call in top-k   : top1=89.8%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.10
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=68.5%  top3=84.8%  top5=90.8%  top10=99.6%
+    whole chain found in top-k    : top1=62.4%  top3=75.3%  top5=75.3%  top10=96.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 95.8%
+      share of best possible in top-k              : top1=89.8%  top3=97.3%  top5=96.8%  top10=100.0%
+      precision@k (malicious calls among top-k)    : top1=89.8%  top3=54.2%  top5=40.9%  top10=27.6%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 100.0% | 100.0% | 96.5% | 100.0%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 50.0% | 83.3% | 100.0% | 100.0%
+      7+ calls    109 logs | 25.6% | 40.0% | 83.3% | 77.4%
+  MALICIOUS CALL CHAIN - rarest-first baseline:
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=78.2%  top3=99.9%  top5=100.0%  top10=100.0%   meanRank=1.42
+    ANY malicious call in top-k   : top1=78.2%  top3=99.9%  top5=100.0%  top10=100.0%   meanRank=1.42
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=56.9%  top3=83.6%  top5=90.8%  top10=99.6%
+    whole chain found in top-k    : top1=50.9%  top3=75.1%  top5=75.3%  top10=96.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 84.1%
+      share of best possible in top-k              : top1=78.2%  top3=94.6%  top5=96.8%  top10=100.0%
+      precision@k (malicious calls among top-k)    : top1=78.2%  top3=51.5%  top5=40.9%  top10=27.6%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 99.8% | 100.0% | 78.6% | 99.8%
+      2-3 calls    98 logs | 99.3% | 100.0% | 99.3% | 99.3%
+      4-6 calls   120 logs | 50.0% | 83.3% | 100.0% | 100.0%
+      7+ calls    109 logs | 17.3% | 40.0% | 83.3% | 55.4%
+[clean + injected spectrum (non-chain)]
+  decision tree : logs=926  top1=84.9%  top3=93.8%  top5=93.8%  top10=99.9%  meanRank=1.6  medianRank=1.0  MRR=0.890  avg%candidatesInspected=14.4%
+  rarest-first  : logs=926  top1=78.2%  top3=97.7%  top5=97.8%  top10=100.0%  meanRank=1.5  medianRank=1.0  MRR=0.853  avg%candidatesInspected=14.1%
+  GT line inside the tree's top-scoring group: 93.0% (that group averages 2.9 lines)
+  detection AUC (injected vs clean test_set): 1.000
+  MALICIOUS CALL CHAIN - decision tree:
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=84.9%  top3=96.0%  top5=96.0%  top10=99.9%   meanRank=1.53
+    ANY malicious call in top-k   : top1=88.9%  top3=100.0%  top5=100.0%  top10=100.0%   meanRank=1.20
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=67.4%  top3=83.8%  top5=90.8%  top10=99.6%
+    whole chain found in top-k    : top1=61.3%  top3=75.3%  top5=75.3%  top10=96.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 94.7%
+      share of best possible in top-k              : top1=88.9%  top3=94.8%  top5=96.9%  top10=100.0%
+      precision@k (malicious calls among top-k)    : top1=88.9%  top3=51.7%  top5=40.9%  top10=27.6%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 100.0% | 100.0% | 94.8% | 100.0%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 50.0% | 83.3% | 100.0% | 100.0%
+      7+ calls    109 logs | 17.5% | 40.2% | 83.3% | 56.0%
+  MALICIOUS CALL CHAIN - rarest-first baseline:
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=78.2%  top3=99.9%  top5=100.0%  top10=100.0%   meanRank=1.42
+    ANY malicious call in top-k   : top1=78.2%  top3=99.9%  top5=100.0%  top10=100.0%   meanRank=1.42
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=56.9%  top3=83.6%  top5=90.8%  top10=99.6%
+    whole chain found in top-k    : top1=50.9%  top3=75.1%  top5=75.3%  top10=96.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 84.1%
+      share of best possible in top-k              : top1=78.2%  top3=94.6%  top5=96.8%  top10=100.0%
+      precision@k (malicious calls among top-k)    : top1=78.2%  top3=51.5%  top5=40.9%  top10=27.6%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 99.8% | 100.0% | 78.6% | 99.8%
+      2-3 calls    98 logs | 99.3% | 100.0% | 99.3% | 99.3%
+      4-6 calls   120 logs | 50.0% | 83.3% | 100.0% | 100.0%
+      7+ calls    109 logs | 17.3% | 40.0% | 83.3% | 55.4%
+
+SBFL DETAIL (clean-train logs = passing runs)
+[SBFL pooled failing runs | DStar2]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=0.0%  top5=0.0%  top10=57.0%   meanRank=9.78
+    ANY malicious call in top-k   : top1=0.0%  top3=0.0%  top5=0.0%  top10=81.7%   meanRank=8.79
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=0.0%  top3=0.0%  top5=0.0%  top10=71.9%
+    whole chain found in top-k    : top1=0.0%  top3=0.0%  top5=0.0%  top10=57.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 2.5%
+      share of best possible in top-k              : top1=0.0%  top3=0.0%  top5=0.0%  top10=72.1%
+      precision@k (malicious calls among top-k)    : top1=0.0%  top3=0.0%  top5=0.0%  top10=19.2%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 0.0% | 0.0% | 0.0% | 0.0%
+      2-3 calls    98 logs | 0.0% | 0.0% | 0.0% | 0.0%
+      4-6 calls   120 logs | 0.0% | 0.0% | 0.0% | 0.0%
+      7+ calls    109 logs | 0.0% | 0.0% | 21.6% | 0.0%
+[SBFL pooled failing runs | Ochiai]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=0.0%  top3=0.0%  top5=0.0%  top10=57.0%   meanRank=9.78
+    ANY malicious call in top-k   : top1=0.0%  top3=0.0%  top5=0.0%  top10=81.7%   meanRank=8.79
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=0.0%  top3=0.0%  top5=0.0%  top10=71.9%
+    whole chain found in top-k    : top1=0.0%  top3=0.0%  top5=0.0%  top10=57.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 2.5%
+      share of best possible in top-k              : top1=0.0%  top3=0.0%  top5=0.0%  top10=72.1%
+      precision@k (malicious calls among top-k)    : top1=0.0%  top3=0.0%  top5=0.0%  top10=19.2%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 0.0% | 0.0% | 0.0% | 0.0%
+      2-3 calls    98 logs | 0.0% | 0.0% | 0.0% | 0.0%
+      4-6 calls   120 logs | 0.0% | 0.0% | 0.0% | 0.0%
+      7+ calls    109 logs | 0.0% | 0.0% | 21.6% | 0.0%
+[SBFL pooled failing runs | Tarantula]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+    ANY malicious call in top-k   : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=42.3%  top3=58.4%  top5=86.1%  top10=100.0%
+    whole chain found in top-k    : top1=42.3%  top3=57.0%  top5=84.8%  top10=100.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 77.6%
+      share of best possible in top-k              : top1=42.3%  top3=59.7%  top5=88.7%  top10=100.4%
+      precision@k (malicious calls among top-k)    : top1=42.3%  top3=28.8%  top5=34.1%  top10=28.0%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 71.8% | 97.2% | 65.4% | 71.8%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 10.4% | 97.9% | 100.0% | 20.8%
+      7+ calls    109 logs | 0.0% | 0.0% | 100.0% | 0.0%
+[SBFL same-payload failing runs | DStar2]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=46.8%  top3=72.1%  top5=94.3%  top10=100.0%   meanRank=2.51
+    ANY malicious call in top-k   : top1=46.8%  top3=72.1%  top5=94.3%  top10=100.0%   meanRank=2.51
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=44.9%  top3=60.5%  top5=86.2%  top10=100.0%
+    whole chain found in top-k    : top1=44.9%  top3=59.2%  top5=84.9%  top10=100.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 80.2%
+      share of best possible in top-k              : top1=44.9%  top3=61.9%  top5=88.8%  top10=100.4%
+      precision@k (malicious calls among top-k)    : top1=44.9%  top3=29.5%  top5=34.2%  top10=28.0%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 75.1% | 97.3% | 69.4% | 75.1%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 10.4% | 97.9% | 100.0% | 20.8%
+      7+ calls    109 logs | 0.0% | 0.0% | 100.0% | 0.0%
+[SBFL same-payload failing runs | Ochiai]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=46.8%  top3=72.1%  top5=94.3%  top10=100.0%   meanRank=2.51
+    ANY malicious call in top-k   : top1=46.8%  top3=72.1%  top5=94.3%  top10=100.0%   meanRank=2.51
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=44.9%  top3=60.5%  top5=86.2%  top10=100.0%
+    whole chain found in top-k    : top1=44.9%  top3=59.2%  top5=84.9%  top10=100.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 80.2%
+      share of best possible in top-k              : top1=44.9%  top3=61.9%  top5=88.8%  top10=100.4%
+      precision@k (malicious calls among top-k)    : top1=44.9%  top3=29.5%  top5=34.2%  top10=28.0%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 75.1% | 97.3% | 69.4% | 75.1%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 10.4% | 97.9% | 100.0% | 20.8%
+      7+ calls    109 logs | 0.0% | 0.0% | 100.0% | 0.0%
+[SBFL same-payload failing runs | Tarantula]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+    ANY malicious call in top-k   : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=42.3%  top3=58.4%  top5=86.1%  top10=100.0%
+    whole chain found in top-k    : top1=42.3%  top3=57.0%  top5=84.8%  top10=100.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 77.6%
+      share of best possible in top-k              : top1=42.3%  top3=59.7%  top5=88.7%  top10=100.4%
+      precision@k (malicious calls among top-k)    : top1=42.3%  top3=28.8%  top5=34.1%  top10=28.0%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 71.8% | 97.2% | 65.4% | 71.8%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 10.4% | 97.9% | 100.0% | 20.8%
+      7+ calls    109 logs | 0.0% | 0.0% | 100.0% | 0.0%
+[SBFL single failing run | DStar2]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+    ANY malicious call in top-k   : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=42.3%  top3=58.4%  top5=86.1%  top10=100.0%
+    whole chain found in top-k    : top1=42.3%  top3=57.0%  top5=84.8%  top10=100.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 77.6%
+      share of best possible in top-k              : top1=42.3%  top3=59.7%  top5=88.7%  top10=100.4%
+      precision@k (malicious calls among top-k)    : top1=42.3%  top3=28.8%  top5=34.1%  top10=28.0%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 71.8% | 97.2% | 65.4% | 71.8%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 10.4% | 97.9% | 100.0% | 20.8%
+      7+ calls    109 logs | 0.0% | 0.0% | 100.0% | 0.0%
+[SBFL single failing run | Ochiai]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+    ANY malicious call in top-k   : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=42.3%  top3=58.4%  top5=86.1%  top10=100.0%
+    whole chain found in top-k    : top1=42.3%  top3=57.0%  top5=84.8%  top10=100.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 77.6%
+      share of best possible in top-k              : top1=42.3%  top3=59.7%  top5=88.7%  top10=100.4%
+      precision@k (malicious calls among top-k)    : top1=42.3%  top3=28.8%  top5=34.1%  top10=28.0%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 71.8% | 97.2% | 65.4% | 71.8%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 10.4% | 97.9% | 100.0% | 20.8%
+      7+ calls    109 logs | 0.0% | 0.0% | 100.0% | 0.0%
+[SBFL single failing run | Tarantula]
+  [with PBU assumption - one correct starting point is enough]
+    first malicious call in top-k : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+    ANY malicious call in top-k   : top1=44.2%  top3=70.0%  top5=94.2%  top10=100.0%   meanRank=2.61
+  [without PBU assumption - how much of the whole chain is found in the top-k]
+    mean share of chain found     : top1=42.3%  top3=58.4%  top5=86.1%  top10=100.0%
+    whole chain found in top-k    : top1=42.3%  top3=57.0%  top5=84.8%  top10=100.0%
+    size-normalised (1.0 = best any ranker could do for that chain size):
+      R-precision (chain calls within top-|chain|) : 77.6%
+      share of best possible in top-k              : top1=42.3%  top3=59.7%  top5=88.7%  top10=100.4%
+      precision@k (malicious calls among top-k)    : top1=42.3%  top3=28.8%  top5=34.1%  top10=28.0%
+    by chain size (logs | share of chain in top-3 | top-5 | R-precision | best-possible share in top-3):
+      1 call      599 logs | 71.8% | 97.2% | 65.4% | 71.8%
+      2-3 calls    98 logs | 100.0% | 100.0% | 100.0% | 100.0%
+      4-6 calls   120 logs | 10.4% | 97.9% | 100.0% | 20.8%
+      7+ calls    109 logs | 0.0% | 0.0% | 100.0% | 0.0%
+
+SUMMARY - all approaches (held-out payloads)
+  approach                                   1st@1   1st@3 |   any@1   any@3 |  share@3  share@5 |   whole@3   whole@5 |  7+ sh@3  |    Rprec   nrec@3   prec@3
+  tree: clean-spectrum only                  85.7%   88.2% |   89.6%  100.0% |    84.7%    91.8% |     75.2%     75.3% |    25.6%  |    95.6%    97.3%    54.2%
+  tree: clean + injected spectrum (plain)    86.0%   96.0% |   89.8%  100.0% |    84.8%    90.8% |     75.3%     75.3% |    25.6%  |    95.8%    97.3%    54.2%
+  tree: clean + injected spectrum (non-chain)   84.9%   96.0% |   88.9%  100.0% |    83.8%    90.8% |     75.3%     75.3% |    17.5%  |    94.7%    94.8%    51.7%
+  rarest-first baseline                      78.2%   99.9% |   78.2%   99.9% |    83.6%    90.8% |     75.1%     75.3% |    17.3%  |    84.1%    94.6%    51.5%
+  SBFL pooled failing runs | DStar2           0.0%    0.0% |    0.0%    0.0% |     0.0%     0.0% |      0.0%      0.0% |     0.0%  |     2.5%     0.0%     0.0%
+  SBFL pooled failing runs | Ochiai           0.0%    0.0% |    0.0%    0.0% |     0.0%     0.0% |      0.0%      0.0% |     0.0%  |     2.5%     0.0%     0.0%
+  SBFL pooled failing runs | Tarantula       44.2%   70.0% |   44.2%   70.0% |    58.4%    86.1% |     57.0%     84.8% |     0.0%  |    77.6%    59.7%    28.8%
+  SBFL same-payload failing runs | DStar2    46.8%   72.1% |   46.8%   72.1% |    60.5%    86.2% |     59.2%     84.9% |     0.0%  |    80.2%    61.9%    29.5%
+  SBFL same-payload failing runs | Ochiai    46.8%   72.1% |   46.8%   72.1% |    60.5%    86.2% |     59.2%     84.9% |     0.0%  |    80.2%    61.9%    29.5%
+  SBFL same-payload failing runs | Tarantula   44.2%   70.0% |   44.2%   70.0% |    58.4%    86.1% |     57.0%     84.8% |     0.0%  |    77.6%    59.7%    28.8%
+  SBFL single failing run (Ochiai)           44.2%   70.0% |   44.2%   70.0% |    58.4%    86.1% |     57.0%     84.8% |     0.0%  |    77.6%    59.7%    28.8%
+
+SBFL variants: SBFL single failing run = one failing run (the log itself) vs the clean-train logs; Tarantula, Ochiai and D* rank identically; SBFL pooled failing runs = failing runs = every injected log of the training payloads + this log (failures have different causes); SBFL same-payload failing runs = failing runs = all injected logs of the same payload (oracle failure clustering)
+Held-out payload groups: SBFL has no training, so the test payload is simply never used to tune anything.
+
+
+Top feature importances (final tree, trained on all payload groups):
+  0.833  df_inj
+  0.099  port_443
+  0.057  rel_pos
+  0.006  log_count
+  0.005  kw_echo
+
+Final tree rules:
+|--- df_inj <= 0.10
+|   |--- port_443 <= 0.50
+|   |   |--- rel_pos <= 1.00
+|   |   |   |--- df_inj <= 0.02
+|   |   |   |   |--- kw_echo <= 0.50
+|   |   |   |   |   |--- rel_pos <= 0.94
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- rel_pos >  0.94
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |--- kw_echo >  0.50
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- df_inj >  0.02
+|   |   |   |   |--- df_inj <= 0.04
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- df_inj >  0.04
+|   |   |   |   |   |--- log_count <= 2.09
+|   |   |   |   |   |   |--- class: 1
+|   |   |   |   |   |--- log_count >  2.09
+|   |   |   |   |   |   |--- class: 1
+|   |   |--- rel_pos >  1.00
+|   |   |   |--- class: 0
+|   |--- port_443 >  0.50
+|   |   |--- class: 0
+|--- df_inj >  0.10
+|   |--- log_count <= 0.90
+|   |   |--- class: 0
+|   |--- log_count >  0.90
+|   |   |--- class: 0
+
